@@ -1,0 +1,456 @@
+<!-- portfolio-deliverable7.html
+     Modern, responsive single-file portfolio for:
+     Saleem Mohammed — Information Technology Field Experience-EX20
+     Deliverable #7 content integrated and formatted.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Saleem Mohammed — IT Supervisor Readiness Portfolio (Deliverable #7)</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --accent: #0b5ed7;
+      --accent-2: #0f766e;
+      --danger: #e11d48;
+      --glass: rgba(255,255,255,0.6);
+      --radius: 12px;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color-scheme: light;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 100%);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:24px;
+    }
+
+    .site {
+      max-width:1100px;
+      margin:0 auto;
+      background: transparent;
+      padding:20px;
+    }
+
+    header.top {
+      display:flex;
+      gap:16px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:20px;
+    }
+    .brand {
+      display:flex;
+      gap:16px;
+      align-items:center;
+    }
+    .logo {
+      width:72px;
+      height:72px;
+      border-radius:14px;
+      background:linear-gradient(135deg,var(--accent),#4f46e5);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      font-size:20px;
+      box-shadow:0 6px 18px rgba(11,94,215,0.18);
+    }
+    h1{
+      margin:0;
+      font-size:20px;
+      letter-spacing:-0.2px;
+    }
+    .meta {
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    nav {
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    nav a {
+      text-decoration:none;
+      font-size:13px;
+      color:var(--accent);
+      padding:8px 12px;
+      border-radius:10px;
+      background:rgba(11,94,215,0.06);
+      border:1px solid rgba(11,94,215,0.06);
+    }
+
+    main.grid {
+      display:grid;
+      gap:20px;
+      grid-template-columns: 1fr 360px;
+      align-items:start;
+    }
+
+    @media (max-width:980px){
+      main.grid{grid-template-columns:1fr}
+    }
+
+    .panel {
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow: 0 8px 24px rgba(12,18,31,0.06);
+      border:1px solid rgba(15,23,42,0.04);
+    }
+    .panel h2{
+      margin:0 0 12px 0;
+      font-size:18px;
+      color:var(--accent-2);
+    }
+    .panel p.lead { color:var(--muted); margin-top:0; margin-bottom:12px; }
+
+    .headshot {
+      width:120px;
+      height:120px;
+      border-radius:14px;
+      object-fit:cover;
+      display:block;
+      margin-bottom:12px;
+      border:3px solid rgba(15,118,110,0.08);
+    }
+
+    /* Grid Helpers */
+    .stack { display:flex; flex-direction:column; gap:12px; }
+    .row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+
+    /* Responsive card lists */
+    .cards { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+
+    /* tables */
+    table{width:100%; border-collapse:collapse; font-size:14px}
+    table thead th{ text-align:left; padding:10px 8px; background:linear-gradient(90deg,#f8fafc,#ffffff); border-bottom:1px solid #eef2f6; color:var(--muted); font-weight:600; }
+    table tbody td{ padding:10px 8px; border-bottom:1px dashed #f1f5f9; color:#0f172a; vertical-align:top; }
+    .muted { color:var(--muted); font-size:13px; }
+
+    /* KPI chips */
+    .chip { display:inline-flex; align-items:center; gap:8px; padding:8px 10px; border-radius:999px; background:rgba(15,118,110,0.06); color:var(--accent-2); font-weight:600; font-size:13px; }
+
+    /* Gantt placeholder */
+    .gantt {
+      height:220px;
+      border-radius:10px;
+      background: linear-gradient(180deg, #f8fafc, #ffffff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border:1px dashed rgba(15,23,42,0.04);
+      color:var(--muted);
+      font-style:italic;
+    }
+
+    /* memo / incident */
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace; font-size:13px; background:#fbfdff; padding:12px; border-radius:8px; border:1px solid #eef6ff;}
+
+    /* table status */
+    .status { display:inline-block; padding:6px 8px; border-radius:8px; font-weight:600; font-size:12px; }
+    .green { background:rgba(16,185,129,0.12); color:#059669; }
+    .yellow { background:rgba(245,158,11,0.08); color:#b45309; }
+    .red { background:rgba(239,68,68,0.08); color:#dc2626; }
+
+    footer { margin-top:22px; text-align:center; color:var(--muted); font-size:13px; }
+    a.small { font-size:13px; color:var(--accent); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header class="top">
+      <div class="brand">
+        <div class="logo">SM</div>
+        <div>
+          <h1>Saleem Mohammed — IT Supervisor Readiness Portfolio</h1>
+          <div class="meta">Information Technology Field Experience — EX20 • Instructor: Michael Moifolley • 3 August, 2025</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#ethics">Ethics</a>
+        <a href="#budget">Mini Budget</a>
+        <a href="#customer">Customer Service</a>
+        <a href="#kpi">KPI Dashboard</a>
+        <a href="#hr">HR / Memo</a>
+        <a href="#incident">Incident</a>
+      </nav>
+    </header>
+
+    <main class="grid">
+      <!-- Left column: main content -->
+      <section>
+        <!-- Ethics / dilemma -->
+        <article id="ethics" class="panel stack" aria-labelledby="ethicsTitle">
+          <h2 id="ethicsTitle">Ethical Dilemma — Data Manipulation Request</h2>
+          <p class="lead">Being situated as an IT Supervisor, one of the most probable ethical dilemmas is management pressuring an employee to edit performance data to make team productivity appear higher than it is.</p>
+
+          <div class="cards">
+            <div class="panel">
+              <h3 style="margin-top:0">Situation</h3>
+              <p>
+                Management requests data edits to inflate productivity. That creates a conflict between organizational expectations and professional honesty.
+              </p>
+            </div>
+
+            <div class="panel">
+              <h3 style="margin-top:0">Decision & Rationale</h3>
+              <p>
+                I would refuse to falsify performance data and instead practice transparency. Integrity drives trust and long-term organizational health; manipulated data may help short-term optics but damages credibility, morale, and decision-making.
+              </p>
+              <p class="muted"><strong>Reference:</strong> Hadar-Shoval, D. et al. (2024). Embedded values-like shape ethical reasoning of large language models on primary care ethical dilemmas. Heliyon.</p>
+            </div>
+
+            <div class="panel">
+              <h3 style="margin-top:0">Action Plan</h3>
+              <ol style="margin:0 0 0 18px; padding:0">
+                <li>Explain accurate data and implications to management, inviting collaboration to improve outcomes.</li>
+                <li>Document requests and decisions to preserve accountability.</li>
+                <li>Implement training/metrics changes to track real improvement rather than masking performance.</li>
+              </ol>
+            </div>
+          </div>
+        </article>
+
+        <!-- Personal Code of Ethics -->
+        <article class="panel stack" id="code">
+          <h2>Personal Code of Ethics (as IT Supervisor)</h2>
+          <p class="lead">Core values to guide decisions, leadership, and interactions with teams and stakeholders.</p>
+
+          <ul>
+            <li><strong>Transparency</strong> — Open communication about status, expectations, and challenges.</li>
+            <li><strong>Accountability</strong> — Own decisions, correct errors quickly, and fairly recognize contributions.</li>
+            <li><strong>Respect</strong> — Inclusive, attentive, and constructive engagement with all team members.</li>
+            <li><strong>Data protection</strong> — Uphold privacy, security, and ethical handling of sensitive information.</li>
+          </ul>
+
+          <p class="muted"><strong>Reference:</strong> Jahanzeb, S., & Raja, U. (2024). Does ethical climate overcome the effect of supervisor narcissism on employee creativity? Applied Psychology.</p>
+        </article>
+
+        <!-- Customer Service -->
+        <article id="customer" class="panel stack" aria-labelledby="custTitle">
+          <h2 id="custTitle">Customer Service Standards Statement</h2>
+          <p class="lead">Approach and expectations for interactions between IT support and end users.</p>
+
+          <div class="panel">
+            <h3 style="margin-top:0">Statement</h3>
+            <p>
+              As an IT supervisor, I believe excellent customer service is built on respect, timely responses, and clear communication. Users are people — not tickets. Active listening, avoiding jargon, and follow-ups form the core of our support culture.
+            </p>
+            <p class="muted"><strong>Reference:</strong> Xiaoliang, M., et al. (2024). Design of a large language model for improving customer service in telecom operators.</p>
+          </div>
+
+          <div class="cards">
+            <div class="panel">
+              <h3 style="margin-top:0">Support Principles</h3>
+              <ol style="margin:0 0 0 18px">
+                <li>Respectful, patient communication</li>
+                <li>Prompt triage and escalation</li>
+                <li>Proactive education and documentation</li>
+                <li>Follow-up to ensure long-term resolution</li>
+              </ol>
+            </div>
+
+            <div class="panel">
+              <h3 style="margin-top:0">Customer Service Goals</h3>
+              <ul>
+                <li>Reduce average resolution time</li>
+                <li>Improve satisfaction to ≥ 90%</li>
+                <li>Standardize communication templates and SLAs</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Escalation Matrix -->
+        <article class="panel" id="escalation">
+          <h2>Escalation Matrix</h2>
+          <p class="lead">Who handles what, response time expectations, and escalation triggers.</p>
+
+          <table aria-label="Escalation Matrix">
+            <thead>
+              <tr>
+                <th>Tier / Role</th>
+                <th>Handled By</th>
+                <th>Types of Issues</th>
+                <th>Typical Response Time</th>
+                <th>Escalation Criteria</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Tier 1</td>
+                <td>Helpdesk / Service Desk</td>
+                <td>Passwords, basic software installs</td>
+                <td>Within 15–30 min</td>
+                <td>Not resolved in 1 hour</td>
+              </tr>
+              <tr>
+                <td>Tier 2</td>
+                <td>Technical Support Specialists</td>
+                <td>Config errors, system bugs</td>
+                <td>Within 1 hour</td>
+                <td>Requires deeper troubleshooting</td>
+              </tr>
+              <tr>
+                <td>Tier 3</td>
+                <td>System Engineers / Developers / Vendors</td>
+                <td>Infrastructure failures, code-level fixes</td>
+                <td>Within 2 hours</td>
+                <td>Vendor or engineering access needed</td>
+              </tr>
+              <tr>
+                <td>Manager / Incident Coordinator</td>
+                <td>IT Supervisor / Incident Manager</td>
+                <td>Critical business-impacting incidents</td>
+                <td>Immediate engagement</td>
+                <td>SLA breaches, executive concern</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <!-- Incident Report -->
+        <article class="panel stack" id="incident">
+          <h2>Incident Report — IT-2025-0061</h2>
+          <p class="lead">Summary of a real incident and steps taken to resolve it.</p>
+
+          <div class="panel mono">
+            <strong>Incident ID:</strong> IT-2025-0061<br>
+            <strong>Reported By:</strong> James Carter — Marketing<br>
+            <strong>Date & Time:</strong> June 20, 2025 — 10:15 AM<br>
+            <strong>Department:</strong> Marketing<br><br>
+
+            <strong>1. Incident Description</strong><br>
+            Outlook mail delivery/sync failure affecting ~12 Marketing users; Tier 1 troubleshooting unsuccessful.<br><br>
+
+            <strong>2. People Involved</strong><br>
+            James Carter (Marketing), Sarah Nguyen (Helpdesk), Raj Patel (Tier 2)<br><br>
+
+            <strong>3. Impact</strong><br>
+            12 users affected; inability to send/receive client messages and use shared schedules.<br><br>
+
+            <strong>4. Response Actions</strong><br>
+            Tier 1: basic triage and logs → escalated to Tier 2 → found Outlook update misconfiguration → rollback patch and restart.<br><br>
+
+            <strong>5. Timeline</strong><br>
+            10:15 AM — Ticket created (Sarah Nguyen)<br>
+            10:45 AM — Escalated to Tier 2 (Sarah Nguyen)<br>
+            11:10 AM — Root cause identified (Raj Patel)<br>
+            11:40 AM — Patch rollback & restart (Raj Patel)<br>
+            12:00 PM — Service confirmed restored (Raj Patel)<br><br>
+
+            <strong>6. Resolution & Status</strong><br>
+            Patch rollback restored mail functionality. Case closed.
+          </div>
+
+          <p class="muted" style="margin-top:8px"><strong>Reference:</strong> Kamil, M. Z., Khan, F., Amyotte, P., & Ahmed, S. (2024). Multi-source heterogeneous data integration for incident likelihood analysis. Computers & Measurement Unit.</p>
+        </article>
+      </section>
+
+      <!-- Right column: side info -->
+      <aside>
+        <!-- Headshot & contact -->
+        <div class="panel stack">
+          <img src="placeholder-headshot.jpg" alt="Saleem Mohammed headshot" class="headshot" />
+          <div>
+            <h3 style="margin:0">Saleem Mohammed</h3>
+            <div class="meta">IT Supervisor (aspiring) • Information Technology Field Experience — EX20</div>
+            <div style="margin-top:10px">
+              <div><strong>Email:</strong> <a class="small" href="mailto:youremail@example.com">youremail@example.com</a></div>
+              <div><strong>Résumé:</strong> <a class="small" href="your_resume.pdf" target="_blank">Download (PDF)</a></div>
+              <div><strong>LinkedIn:</strong> <a class="small" href="https://www.linkedin.com/in/yourprofile" target="_blank">yourprofile</a></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini budget plan -->
+        <div id="budget" class="panel">
+          <h2>Mini Budget Plan (summary)</h2>
+          <p class="muted">Category, item, purpose, unit cost (monthly if applicable).</p>
+
+          <table aria-label="Mini budget">
+            <thead>
+              <tr><th>Category</th><th>Specific Item</th><th>Purpose</th><th>Unit Cost</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Software</td><td>Zoom Pro License</td><td>Team meetings & remote support</td><td>$15</td></tr>
+              <tr><td>Software</td><td>Helpdesk Ticketing Tool</td><td>Manage & track support tickets</td><td>$50</td></tr>
+              <tr><td>Training</td><td>Online IT Training Course</td><td>Skill development for staff</td><td>$200</td></tr>
+              <tr><td>Hardware</td><td>Ergonomic Chairs</td><td>Improve comfort & productivity</td><td>$100</td></tr>
+              <tr><td>Hardware</td><td>Replacement Keyboards</td><td>Replace faulty keyboards</td><td>$40</td></tr>
+              <tr><td>Misc.</td><td>Office Supplies</td><td>Daily supplies</td><td>$50</td></tr>
+              <tr><td colspan="3" style="text-align:right;font-weight:700">Total / Monthly</td><td style="font-weight:700">$455</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- KPI Dashboard -->
+        <div id="kpi" class="panel">
+          <h2>KPI Dashboard — 4-Week Tracking</h2>
+          <p class="muted">Quick view of team performance across four weeks.</p>
+
+          <table aria-label="KPI table">
+            <thead>
+              <tr><th>KPI</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th><th>Target</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Avg Ticket Resolution (hrs)</td><td>5.2</td><td>4.8</td><td>4.3</td><td>4.1</td><td>≤ 4</td></tr>
+              <tr><td>Customer Satisfaction (%)</td><td>85%</td><td>88%</td><td>91%</td><td>93%</td><td>≥ 90%</td></tr>
+              <tr><td>Tickets Closed (count)</td><td>145</td><td>158</td><td>170</td><td>165</td><td>≥ 160</td></tr>
+            </tbody>
+          </table>
+
+          <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap">
+            <span class="status red">Week 1: Improving</span>
+            <span class="status yellow">Weeks 2–3: On target</span>
+            <span class="status green">Week 4: On target</span>
+          </div>
+        </div>
+
+        <!-- Employee warning memo (compact) -->
+        <div id="hr" class="panel">
+          <h2>Employee Warning Memo (excerpt)</h2>
+          <div class="mono">
+            Date: July 20, 2025<br>
+            Employee: James Carter — Help Desk Technician<br>
+            Subject: Formal Warning — Violation of Attendance Policy<br><br>
+
+            Violation: Missing work without informing supervisor (July 15, 17, 19, 2025). Monitoring for 30 days; further absences may lead to suspension or termination.<br><br>
+
+            Supervisor: Violet Mayers
+          </div>
+          <p class="muted" style="margin-top:8px"><strong>Reference:</strong> Min, G. (2024). The Employees' Dilemma: Balancing Internal Reporting, Whistleblowing, and Insider Trading Risks.</p>
+        </div>
+
+        <!-- Gantt placeholder -->
+        <div class="panel">
+          <h2>15-Week Gantt Chart</h2>
+          <div class="gantt">Gantt Chart Visualization Placeholder — embed image or use Mermaid/JS chart here.</div>
+          <p class="muted" style="margin-top:8px">Tip: export a PNG from your scheduling tool or render with Mermaid.js for integration.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <div>Prepared by <strong>Saleem Mohammed</strong> • Information Technology Field Experience — EX20 • 3 Aug 2025</div>
+      <div style="margin-top:6px" class="muted">Instructor: Michael Moifolley</div>
+    </footer>
+  </div>
+</body>
+</html>
